@@ -1,13 +1,32 @@
-# Sample Hardhat Project
+# NodeSwap Contract Documentation
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+## Overview
 
-Try running some of the following tasks:
+NodeSwap is a decentralized AMM (Automated Market Maker) protocol inspired by Uniswap V3, built on Ethereum using Solidity ^0.8.28. It provides concentrated liquidity, fee collection, and token swapping functionality with customizable price ranges.
 
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.ts
-```
+## Architecture
+
+The protocol consists of four main contracts:
+
+1. **Pool.sol** - Core liquidity pool contract
+2. **PoolFactory.sol** - Factory for creating and managing pools
+3. **PoolManager.sol** - Manager contract extending factory with pool query functionality
+4. **PositionManager.sol** - Position management contract (skeleton, under development)
+
+---
+
+## Contract Details
+
+### 1. Pool Contract
+
+**Purpose**: Core liquidity pool implementing concentrated liquidity mechanics with customizable price ranges.
+
+**Key Features**:
+- Tick-based price range system (tickLower, tickUpper)
+- Fee tracking and distribution
+- Liquidity provision and removal
+- Token swapping with slippage protection
+- Position-based fee accumulation
+
+[Contract Call Relationship Diagram](CONTRACT_FLOW_DIAGRAM.md)
+ 
